@@ -44,10 +44,10 @@ function BorrowPage() {
     //<Navigate to={linkDetaail} state={{ from: "/user/books" }} replace />;
   };
 
-  const handleReturnBook = async (borrowId) => {
+  const handleReturnBook = async (borrowId, bookId) => {
     const conf = confirm("Are you sure you want to Return Book?");
     if (conf) {
-      dispatch(returnBookAction({ _id: borrowId }, role));
+      dispatch(returnBookAction({ _id: borrowId, bookId }, role));
     }
   };
 
@@ -120,7 +120,9 @@ function BorrowPage() {
                     {!book.isReturned && !book.reviewId && (
                       <Button
                         variant="warning"
-                        onClick={() => handleReturnBook(book._id)}
+                        onClick={() =>
+                          handleReturnBook(book._id, book.bookId?._id)
+                        }
                       >
                         Return Book
                       </Button>

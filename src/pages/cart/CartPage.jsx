@@ -64,7 +64,7 @@ const CartPage = () => {
           >
             <thead className="bg-light">
               <tr>
-                <th className="d-none d-md-table-cell">#</th>
+                <th>#</th>
                 <th>Book Image</th>
                 <th>Book Title</th>
                 <th>Return Date</th>
@@ -74,9 +74,9 @@ const CartPage = () => {
             <tbody>
               {carts.map((book, key) => (
                 <tr key={book._id}>
-                  <td className="d-none d-md-table-cell">{key + 1}</td>
+                  <td>{key + 1}</td>
 
-                  <td className="d-none d-lg-table-cell text-secondary">
+                  <td className="text-secondary">
                     <img
                       src={imgPath + "/images/" + book.imgURL.split("/")[2]}
                       width={50}
@@ -88,7 +88,7 @@ const CartPage = () => {
                   <td className="text-secondary">
                     {dueDate.toLocaleDateString("en-AU")}
                   </td>
-                  <td className="d-none d-md-table-cell text-secondary">
+                  <td className="text-secondary">
                     <TrashFill
                       className="text-danger"
                       role="button"
