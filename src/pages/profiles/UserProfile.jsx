@@ -43,12 +43,23 @@ const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
     <>
       <Card className="mx-auto" style={{ maxWidth: 800 }}>
         <Card.Body>
-          <div className="d-flex  align-items-center gap-3 mb-2">
+          <div className="position-relative rounded-circle d-flex  align-items-center gap-3 mb-2">
             <img
-              className="avatar"
+              className="avatar cursor-pointer"
               src="https://via.placeholder.com/90"
               alt="User avatar"
             />
+            <span
+              className="position-absolute  rounded-circle text-center text-white small cursor-pointer"
+              style={{
+                background: "rgba(0, 0, 0, 0.12)",
+                padding: "2px 0",
+                left: "35px",
+                bottom: "6px",
+              }}
+            >
+              Edit
+            </span>
             <div>
               <h4 className="mb-0">
                 {user.fName} {user.lName}
