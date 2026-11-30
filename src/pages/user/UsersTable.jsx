@@ -50,7 +50,7 @@ const UsersTable = ({ users = [], onDelete }) => {
             <th>Role</th>
             <th>Status</th>
             <th>Joined</th>
-            <th className="text-center">Action</th>
+            {/* <th className="text-center">Action</th> */}
           </tr>
         </thead>
         <tbody>
@@ -100,7 +100,7 @@ const UsersTable = ({ users = [], onDelete }) => {
                   </Badge>
                 </td>
                 <td>{formatDate(user.createdAt)}</td>
-                <td className="text-center">
+                {/* <td className="text-center">
                   {user.email === "nouyadin007@gmail.com" ||
                   user.email === logInUser?.email ? (
                     "-"
@@ -113,7 +113,7 @@ const UsersTable = ({ users = [], onDelete }) => {
                       Delete
                     </Button>
                   )}
-                </td>
+                </td> */}
               </tr>
             ))
           )}
