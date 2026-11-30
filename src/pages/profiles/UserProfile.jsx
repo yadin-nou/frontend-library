@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import EditProfile from "./EditProfile";
 import EditPassword from "./EditPassword";
+import ChangeAvata from "./ChangeAvata";
 const Field = ({ label, children }) => (
   <div className="d-flex flex-column flex-sm-row py-2 border-bottom pb-4">
     <div className="text-muted fw-semibold textShow">{label}</div>
@@ -14,8 +15,10 @@ const Field = ({ label, children }) => (
 const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
   const [isEdit, setIsEdit] = useState(false);
   const [isEditPWD, setIsEditPWD] = useState(false);
+  const [isEditAvata, setIsEditAvata] = useState(false);
   const [show, setShow] = useState(false);
   const [showPWD, setShowPWD] = useState(false);
+  const [showAvata, setShowAvata] = useState(false);
   const handleClose = () => setShow(false);
   // const handleShow = () => setShow(true);
   if (!user) return null;
@@ -39,6 +42,10 @@ const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
     setIsEditPWD(true);
     setShowPWD(true);
   };
+  const handleAvata = () => {
+    setIsEditAvata(true);
+    setShowAvata(true);
+  };
   return (
     <>
       <Card className="mx-auto" style={{ maxWidth: 800 }}>
@@ -48,6 +55,7 @@ const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
               className="avatar cursor-pointer"
               src="https://via.placeholder.com/90"
               alt="User avatar"
+              onClick={handleAvata}
             />
             <span
               className="position-absolute  rounded-circle text-center text-white small cursor-pointer"
@@ -57,6 +65,7 @@ const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
                 left: "35px",
                 bottom: "6px",
               }}
+              onClick={handleAvata}
             >
               Edit
             </span>
@@ -91,6 +100,9 @@ const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
       </Card>
       {isEdit && <EditProfile show={show} handleClose={handleClose} />}
       {isEditPWD && <EditPassword showPWD={showPWD} setShowPWD={setShowPWD} />}
+      {isEditAvata && (
+        <ChangeAvata showAvata={showAvata} setShowAvata={setShowAvata} />
+      )}
     </>
   );
 };

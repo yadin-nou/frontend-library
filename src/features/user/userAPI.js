@@ -10,6 +10,16 @@ const baseURL =
 const urlUser = `${baseURL}${userRouteLink}`;
 //const accessJWT = getSessionStorage("accessJWT");
 
+export const updateUserAvataApi = async (data) => {
+  const user = {
+    method: "patch",
+    url: urlUser + "/avatar",
+    data,
+    headers: authHeaders(),
+  };
+  const result = await processAPI(user);
+  return result;
+};
 export const updateUserApi = async (data) => {
   const user = {
     method: "patch",

@@ -70,7 +70,7 @@ const EditProfile = ({ show, handleClose }) => {
       handleClose();
     } else {
       toast.error("Invalid update user!");
-      //handleClose();
+      dispatch(getUserAction());
     }
 
     // if (result?.status === "error") {
