@@ -14,7 +14,7 @@ import { useEffect } from "react";
 const EditPasword = ({ showPWD, setShowPWD }) => {
   const { formData, setFormData, handleOnChange, pwdErrors, setPwdErrors } =
     useFormHook({});
-  const handleClose = () => setShowPWD(false);
+
   const { user } = useSelector((state) => state.userInfo);
   const { spinner, setSpinner } = useSpinner(false);
   const dispatch = useDispatch();
@@ -55,7 +55,10 @@ const EditPasword = ({ showPWD, setShowPWD }) => {
     cpassword: "",
     Currentpassword: "",
   };
-
+  const handleClose = () => {
+    setShowPWD(false);
+    setFormData(emptyForm);
+  };
   const handleOnSubmit = async (e) => {
     e.preventDefault();
     //clear when passwor match
