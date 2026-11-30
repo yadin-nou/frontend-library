@@ -49,7 +49,7 @@ const SignUpPage = () => {
       value: formData.email,
     },
     {
-      type: "text",
+      type: "number",
       name: "phone",
       label: "Phone",
       required: true,

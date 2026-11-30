@@ -116,17 +116,16 @@ const SignInPage = () => {
                 </Button>
               </div>
             </Form>
-
             <p className="pt-1">
               Forget Password? <Link to="/forget-password">Reset Now</Link>
-              <hr />
-              Demo Login:
-              <br /> Admin-user:nouyadin007@gmail.com
-              {/* <CopyButton text="nouyadin007@gmail.com" /> */}
-              <br />
-              pass:123!Aa
-              {/* <CopyButton text="123!Aa" /> */}
             </p>
+            <hr />
+            Demo Login:
+            <br /> Admin-user:nouyadin007@gmail.com
+            {/* <CopyButton text="nouyadin007@gmail.com" /> */}
+            <br />
+            pass:123!Aa
+            {/* <CopyButton text="123!Aa" /> */}
           </Container>
         </div>
       ) : (

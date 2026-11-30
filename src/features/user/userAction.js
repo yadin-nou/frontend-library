@@ -10,6 +10,18 @@ import { getNewAccessJWTAPI } from "../../service/authAPI.js";
 import { getAllUserApi, getUserApi, setUserStatusAPI } from "./userAPI.js";
 import { setAllUsers, setUser } from "./userSlice.js";
 
+export const updateUserAction = (data) => async (dis) => {
+  console.log(data);
+  return;
+  const user = await updateUserApi(data);
+  user?.status === "success" && dis(setUser(user.payload));
+  if (user?.status === "error" && user.message.includes("jwt expired")) {
+    removeSessionStorage("accessJWT");
+    dis(autoLoginUser());
+  }
+  return user;
+};
+
 export const getUserAction = () => async (dis) => {
   const user = await getUserApi();
   // console.log(user.payload);
