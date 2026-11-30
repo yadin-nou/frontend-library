@@ -12,7 +12,7 @@ const Field = ({ label, children }) => (
   </div>
 );
 
-const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
+const UserProfile = ({ user }) => {
   const [isEdit, setIsEdit] = useState(false);
   const [isEditPWD, setIsEditPWD] = useState(false);
   const [isEditAvata, setIsEditAvata] = useState(false);
@@ -23,7 +23,7 @@ const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
   // const handleShow = () => setShow(true);
   if (!user) return null;
   // const initials = `${user.fName?.[0] || ""}${user.lName?.[0] || ""}`;
-
+  const imgPath = import.meta.env.VITE_SERVER_URL + "/images/";
   const formatDate = (date) => {
     return date
       ? new Date(date).toLocaleDateString("en-AU", {
@@ -53,16 +53,21 @@ const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
           <div className="position-relative rounded-circle d-flex  align-items-center gap-3 mb-2">
             <img
               className="avatar cursor-pointer"
-              src="https://via.placeholder.com/90"
+              src={
+                user?.avatar
+                  ? imgPath + user?.avatar.split("/")[2]
+                  : "https://via.placeholder.com/90"
+              }
               alt="User avatar"
               onClick={handleAvata}
+              style={{ width: "120px", height: "150px" }}
             />
             <span
               className="position-absolute  rounded-circle text-center text-white small cursor-pointer"
               style={{
                 background: "rgba(0, 0, 0, 0.12)",
                 padding: "2px 0",
-                left: "35px",
+                left: "45px",
                 bottom: "6px",
               }}
               onClick={handleAvata}

@@ -5,7 +5,7 @@ import UserProfile from "./UserProfile";
 
 const ProfilePage = () => {
   const { user } = useSelector((state) => state.userInfo);
-  return <UserProfile user={user} changePasswordPath="/forget-password" />;
+  return <UserProfile user={user} />;
 };
 
 export default ProfilePage;
