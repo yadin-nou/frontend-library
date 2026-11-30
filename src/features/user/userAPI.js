@@ -10,6 +10,17 @@ const baseURL =
 const urlUser = `${baseURL}${userRouteLink}`;
 //const accessJWT = getSessionStorage("accessJWT");
 
+export const updateUserApi = async (data) => {
+  const user = {
+    method: "patch",
+    url: urlUser + "/profile",
+    data,
+    headers: authHeaders({ "Content-Type": "application/json" }),
+  };
+  const result = await processAPI(user);
+  return result;
+};
+
 export const getUserApi = async () => {
   const user = {
     method: "get",

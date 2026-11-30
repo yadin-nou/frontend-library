@@ -12,17 +12,20 @@ import { signupNewUserAPI } from "../../service/authAPI";
 import { toast } from "react-toastify";
 import useSpinner from "../../hooks/useSpinner";
 import { useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import PageNotFound from "../not_found/PageNotFound";
-import { updateUserAction } from "../../features/user/userAction";
+import {
+  getUserAction,
+  updateUserAction,
+} from "../../features/user/userAction";
 
 const EditProfile = ({ show, handleClose }) => {
   const { formData, setFormData, handleOnChange, pwdErrors, setPwdErrors } =
     useFormHook({});
   const { user } = useSelector((state) => state.userInfo);
   const { spinner, setSpinner } = useSpinner(false);
-
+  const dispatch = useDispatch();
   // const errorForm = {
   //   fName: "",
   //   lName: "",
@@ -64,20 +67,20 @@ const EditProfile = ({ show, handleClose }) => {
   const handleOnSubmit = async (e) => {
     e.preventDefault();
     //clear when passwor match
-    formData._id = user?._id;
     const pendingResp = updateUserAction(formData);
     toast.promise(pendingResp, { pending: "Please wait..." });
     setSpinner(true);
-    const result = await pendingResp;
+    const result = await dispatch(pendingResp);
     //console.log(result, " Result");
     if (result?.status === "success") {
       setFormData(emptyForm);
       toast.success(result?.message);
       setSpinner(false);
       //  setPwdErrors([]);
+      dispatch(getUserAction());
       handleClose();
     } else {
-      toast.error("Error");
+      toast.error("Invalid update user!");
       //handleClose();
     }
 

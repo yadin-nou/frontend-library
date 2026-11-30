@@ -7,12 +7,16 @@ import {
   setSessionStorage,
 } from "../../localStorage/storage.js";
 import { getNewAccessJWTAPI } from "../../service/authAPI.js";
-import { getAllUserApi, getUserApi, setUserStatusAPI } from "./userAPI.js";
+import {
+  getAllUserApi,
+  getUserApi,
+  setUserStatusAPI,
+  updateUserApi,
+} from "./userAPI.js";
 import { setAllUsers, setUser } from "./userSlice.js";
 
 export const updateUserAction = (data) => async (dis) => {
-  console.log(data);
-  return;
+  // console.log(data);
   const user = await updateUserApi(data);
   user?.status === "success" && dis(setUser(user.payload));
   if (user?.status === "error" && user.message.includes("jwt expired")) {
