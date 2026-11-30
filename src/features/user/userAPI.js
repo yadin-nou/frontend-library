@@ -20,6 +20,16 @@ export const updateUserApi = async (data) => {
   const result = await processAPI(user);
   return result;
 };
+export const updateUserPasswordApi = async (data) => {
+  const user = {
+    method: "patch",
+    url: urlUser + "/change-pwd",
+    data,
+    headers: authHeaders({ "Content-Type": "application/json" }),
+  };
+  const result = await processAPI(user);
+  return result;
+};
 
 export const getUserApi = async () => {
   const user = {

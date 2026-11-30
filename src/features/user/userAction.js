@@ -12,12 +12,22 @@ import {
   getUserApi,
   setUserStatusAPI,
   updateUserApi,
+  updateUserPasswordApi,
 } from "./userAPI.js";
 import { setAllUsers, setUser } from "./userSlice.js";
 
 export const updateUserAction = (data) => async (dis) => {
   // console.log(data);
   const user = await updateUserApi(data);
+  user?.status === "success" && dis(setUser(user.payload));
+  if (user?.status === "error" && user.message.includes("jwt expired")) {
+    removeSessionStorage("accessJWT");
+    dis(autoLoginUser());
+  }
+  return user;
+};
+export const updateUserPasswordAction = (data) => async (dis) => {
+  const user = await updateUserPasswordApi(data);
   user?.status === "success" && dis(setUser(user.payload));
   if (user?.status === "error" && user.message.includes("jwt expired")) {
     removeSessionStorage("accessJWT");

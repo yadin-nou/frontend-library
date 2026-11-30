@@ -272,3 +272,10 @@ html body {
 .textShow {
   min-width: 440px;
 }
+.pwd-hover:hover {
+  color: blue;
+  text-decoration: underline;
+}
+.pwd-hover {
+  font-weight: bold;
+}

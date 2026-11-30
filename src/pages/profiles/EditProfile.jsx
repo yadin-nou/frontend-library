@@ -1,25 +1,14 @@
-import {
-  Button,
-  Container,
-  Form,
-  Modal,
-  Placeholder,
-  Spinner,
-} from "react-bootstrap";
+import { Button, Form, Modal } from "react-bootstrap";
 import FormTemplate from "../../components/FormTemplate";
 import useFormHook from "../../hooks/useFormHook";
-import { signupNewUserAPI } from "../../service/authAPI";
 import { toast } from "react-toastify";
 import useSpinner from "../../hooks/useSpinner";
-import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-import PageNotFound from "../not_found/PageNotFound";
 import {
   getUserAction,
   updateUserAction,
 } from "../../features/user/userAction";
-
 const EditProfile = ({ show, handleClose }) => {
   const { formData, setFormData, handleOnChange, pwdErrors, setPwdErrors } =
     useFormHook({});
@@ -67,10 +56,10 @@ const EditProfile = ({ show, handleClose }) => {
   const handleOnSubmit = async (e) => {
     e.preventDefault();
     //clear when passwor match
-    const pendingResp = updateUserAction(formData);
+    const pendingResp = dispatch(updateUserAction(formData));
     toast.promise(pendingResp, { pending: "Please wait..." });
     setSpinner(true);
-    const result = await dispatch(pendingResp);
+    const result = await pendingResp;
     //console.log(result, " Result");
     if (result?.status === "success") {
       setFormData(emptyForm);

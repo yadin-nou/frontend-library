@@ -2,6 +2,7 @@ import { Card, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import EditProfile from "./EditProfile";
+import EditPassword from "./EditPassword";
 const Field = ({ label, children }) => (
   <div className="d-flex flex-column flex-sm-row py-2 border-bottom pb-4">
     <div className="text-muted fw-semibold textShow">{label}</div>
@@ -12,7 +13,9 @@ const Field = ({ label, children }) => (
 
 const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
   const [isEdit, setIsEdit] = useState(false);
+  const [isEditPWD, setIsEditPWD] = useState(false);
   const [show, setShow] = useState(false);
+  const [showPWD, setShowPWD] = useState(false);
   const handleClose = () => setShow(false);
   // const handleShow = () => setShow(true);
   if (!user) return null;
@@ -27,10 +30,14 @@ const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
         })
       : "-";
   };
-  const handleEdit = () => {
+  const handleEditUser = () => {
     //alert("This function not working yet?");
     setIsEdit(true);
     setShow(true);
+  };
+  const handleEidtPassword = () => {
+    setIsEditPWD(true);
+    setShowPWD(true);
   };
   return (
     <>
@@ -57,16 +64,22 @@ const UserProfile = ({ user, changePasswordPath = "/forget-password" }) => {
           <Field label="Member since">{formatDate(user.createdAt)}</Field>
           <Field label="Password">
             <span className="me-2">••••••••</span>
-            <Link to={changePasswordPath}>Change</Link>
+            <span
+              className="cursor-pointer pwd-hover"
+              onClick={handleEidtPassword}
+            >
+              Change
+            </span>
           </Field>
         </Card.Body>
         <div className="p-3">
-          <Button variant="success" onClick={handleEdit}>
+          <Button variant="success" onClick={handleEditUser}>
             Edit
           </Button>
         </div>
       </Card>
       {isEdit && <EditProfile show={show} handleClose={handleClose} />}
+      {isEditPWD && <EditPassword showPWD={showPWD} setShowPWD={setShowPWD} />}
     </>
   );
 };
