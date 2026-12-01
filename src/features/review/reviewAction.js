@@ -60,17 +60,17 @@ export const deleteReviewAction = async (data) => {
 
 export const updateApproveReviewAction = async (data) => {
   let result = await updateApprovedReviewAPI(data);
-  const dis = useDispatch();
+
   if (result?.status === "error" && result.message?.includes("jwt expired")) {
-    removeSessionStorage("accessJWT");
-    await dis(autoLoginUser());
+    // removeSessionStorage("accessJWT");
+    // await dis(autoLoginUser());
     //result = await insertReviewAPI(data);
     result = await updateApprovedReviewAPI(data);
   }
   // toast.promise(pending, { pending: "Please wait..." });
   //const result = await pending;
-  if (result?.status === "success") {
-    await getAllReviewAction(role);
-  }
+  // if (result?.status === "success") {
+  //   await getAllReviewAction(role);
+  // }
   return result;
 };
