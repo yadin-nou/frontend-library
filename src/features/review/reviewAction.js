@@ -58,8 +58,17 @@ export const deleteReviewAction = async (data) => {
 };
 
 export const updateApproveReviewAction = async (data) => {
-  const result = await updateApprovedReviewAPI(data);
+  let result = await updateApprovedReviewAPI(data);
+  if (result?.status === "error" && result.message?.includes("jwt expired")) {
+    removeSessionStorage("accessJWT");
+    await dis(autoLoginUser());
+    //result = await insertReviewAPI(data);
+    result = await dis(updateApprovedReviewAPI(data));
+  }
   // toast.promise(pending, { pending: "Please wait..." });
   //const result = await pending;
+  //if (result?.status === "success") {
+  // await dis(dis(getAllBorrowsAction(role)));
+  //}
   return result;
 };

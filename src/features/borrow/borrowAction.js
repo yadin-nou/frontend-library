@@ -42,7 +42,7 @@ export const returnBookAction = (data, role) => async (dis) => {
     toast[result?.status](result?.message);
     removeSessionStorage("accessJWT");
     await dis(autoLoginUser());
-    result = await getAllBorrowsAction(role);
+    result = await dis(getAllBorrowsAction(role));
   }
   if (result?.status === "success") {
     await dis(getAllBorrowsAction(role));

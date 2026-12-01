@@ -56,13 +56,13 @@ const Reviewspage = () => {
       if (result?.status === "success") {
         toast.success(result.message);
         //console.log("Dispatching GET reviews...");
-        dispatch(getAllReviewAction(isAdmin));
+        await dispatch(getAllReviewAction(isAdmin));
       } else {
         //toast.warning(result.message);
         //Request failed with status code 304
 
         console.error("PATCH failed:", result);
-        dispatch(getAllReviewAction(isAdmin));
+        await dispatch(getAllReviewAction(isAdmin));
       }
     } catch (error) {
       console.error("Approval error:", error);
