@@ -50,8 +50,8 @@ export const updateUserPasswordAction = (data) => async (dis) => {
   let user = await updateUserPasswordApi(data);
   //user?.status === "success" && dis(setUser(user.payload));
   if (user?.status === "error" && user.message?.includes("jwt expired")) {
-    removeSessionStorage("accessJWT");
-    await dis(autoLoginUser());
+    //removeSessionStorage("accessJWT");
+    //await dis(autoLoginUser());
     user = await updateUserPasswordApi(data);
   }
   if (user?.status === "success") {
