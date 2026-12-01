@@ -26,7 +26,7 @@ export const updateUserAvataAction = (data) => async (dis) => {
     result = await updateUserAvataApi(data);
   }
   if (result?.status === "success") {
-    dis(setUser(user.payload));
+    dis(setUser(result.payload));
   }
   return result;
 };
