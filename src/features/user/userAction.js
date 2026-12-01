@@ -47,40 +47,53 @@ export const updateUserAction = (data) => async (dis) => {
   return user;
 };
 export const updateUserPasswordAction = (data) => async (dis) => {
-  const user = await updateUserPasswordApi(data);
-  user?.status === "success" && dis(setUser(user.payload));
-  if (user?.status === "error" && user.message.includes("jwt expired")) {
+  let user = await updateUserPasswordApi(data);
+  //user?.status === "success" && dis(setUser(user.payload));
+  if (user?.status === "error" && user.message?.includes("jwt expired")) {
     removeSessionStorage("accessJWT");
-    dis(autoLoginUser());
+    await dis(autoLoginUser());
+    user = await updateUserPasswordApi(data);
+  }
+  if (user?.status === "success") {
+    dis(setUser(user.payload));
   }
   return user;
 };
 
 export const getUserAction = () => async (dis) => {
-  const user = await getUserApi();
+  let user = await getUserApi();
   // console.log(user.payload);
-  user?.status === "success" && dis(setUser(user.payload));
-  if (user?.status === "error" && user.message.includes("jwt expired")) {
+  //user?.status === "success" && dis(setUser(user.payload));
+  if (user?.status === "error" && user.message?.includes("jwt expired")) {
     //  console.log(user, "jwt eeex");
     removeSessionStorage("accessJWT");
-    dis(autoLoginUser());
+    await dis(autoLoginUser());
+    user = getUserApi();
+  }
+  if (user?.status === "success") {
+    dis(setUser(user.payload));
   }
   return user;
 };
 export const getAllUserAction = () => async (dis) => {
-  const user = await getAllUserApi();
-  user?.status === "success" && dis(setAllUsers(user.payload));
-  if (user?.status === "error" && user.message.includes("jwt expired")) {
+  let user = await getAllUserApi();
+  //user?.status === "success" && dis(setAllUsers(user.payload));
+  if (user?.status === "error" && user.message?.includes("jwt expired")) {
     removeSessionStorage("accessJWT");
-    dis(autoLoginUser());
+    await dis(autoLoginUser());
+    user = await getAllUserApi();
+  }
+  if (user?.status === "success") {
+    dis(setAllUsers(user.payload));
   }
   return user;
 };
 export const setUserStatusAction = (data) => async (dis) => {
-  const user = await setUserStatusAPI(data);
-  if (user?.status === "error" && user.message.includes("jwt expired")) {
+  let user = await setUserStatusAPI(data);
+  if (user?.status === "error" && user.message?.includes("jwt expired")) {
     removeSessionStorage("accessJWT");
-    dis(autoLoginUser());
+    await dis(autoLoginUser());
+    user = await setUserStatusAPI(data);
     return;
   }
   toast.success(user.message);
