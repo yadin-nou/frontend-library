@@ -20,7 +20,7 @@ import { setAllUsers, setUser } from "./userSlice.js";
 export const updateUserAvataAction = (data) => async (dis) => {
   //console.log(data);
   let result = await updateUserAvataApi(data);
-  if (result?.status === "error" && result.message.includes("jwt expired")) {
+  if (result?.status === "error" && result.message?.includes("jwt expired")) {
     removeSessionStorage("accessJWT");
     await dis(autoLoginUser());
     result = await updateUserAvataApi(data);
@@ -33,11 +33,15 @@ export const updateUserAvataAction = (data) => async (dis) => {
 
 export const updateUserAction = (data) => async (dis) => {
   // console.log(data);
-  const user = await updateUserApi(data);
-  user?.status === "success" && dis(setUser(user.payload));
-  if (user?.status === "error" && user.message.includes("jwt expired")) {
+  let user = await updateUserApi(data);
+
+  if (user?.status === "error" && user.message?.includes("jwt expired")) {
     removeSessionStorage("accessJWT");
-    dis(autoLoginUser());
+    await dis(autoLoginUser());
+    user = await updateUserApi(data);
+  }
+  if (user?.status === "success") {
+    dis(setUser(user.payload));
   }
   return user;
 };
