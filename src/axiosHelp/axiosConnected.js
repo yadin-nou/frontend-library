@@ -15,9 +15,9 @@ const processAPI = async ({ method, url, data, headers, params }) => {
         message: "Unexpected response from server. Please refresh.",
       };
     }
-    console.log("status:", response.status);
-    console.log("content-type:", response.headers["content-type"]);
-    console.log("data:", response.data);
+    // console.log("status:", response.status);
+    // console.log("content-type:", response.headers["content-type"]);
+    // console.log("data:", response.data);
     return response.data;
   } catch (error) {
     console.error("Axios error:", error.response?.data || error.message);

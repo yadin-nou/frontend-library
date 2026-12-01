@@ -7,11 +7,20 @@ import {
   updateApprovedReviewAPI,
 } from "./reviewAPI";
 import { setAllReview } from "./reviewSlice";
+import { autoLoginUser } from "../user/userAction";
 
 export const insertReviewAction = (data, role) => async (dis) => {
   //console.log(data, "action");
-  const result = await insertReviewAPI(data);
-  result?.status === "success" && dis(getAllBorrowsAction(role));
+  let result = await insertReviewAPI(data);
+  if (result?.status === "error" && result.message?.includes("jwt expired")) {
+    removeSessionStorage("accessJWT");
+    await dis(autoLoginUser());
+    //result = await insertReviewAPI(data);
+    await dis(getAllBorrowsAction(role));
+  }
+  if (result?.status === "success") {
+    await dis(getAllBorrowsAction(role));
+  }
   return result;
 };
 
