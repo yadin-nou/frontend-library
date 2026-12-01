@@ -2,22 +2,17 @@ import axios from "axios";
 
 const processAPI = async ({ method, url, data, headers, params }) => {
   try {
-    const response = await axios({
-      method,
-      url,
-      data,
-      params,
-      headers,
-    });
+    const response = await axios({ method, url, data, params, headers });
 
-    //console.log("Axios success:", response.data);
-    console.log("status:", response.status);
-    console.log("content-type:", response.headers["content-type"]);
-    console.log("data:", response.data);
+    if (!response.data || typeof response.data !== "object") {
+      return {
+        status: "error",
+        message: "Unexpected response from server. Please refresh.",
+      };
+    }
     return response.data;
   } catch (error) {
     console.error("Axios error:", error.response?.data || error.message);
-
     return {
       status: "error",
       message:
