@@ -67,7 +67,7 @@ const EditPasword = ({ showPWD, setShowPWD }) => {
     toast.promise(pendingResp, { pending: "Please wait..." });
     setSpinner(true);
     const result = await pendingResp;
-    //console.log(result, " Result");
+    console.log(result, " Result");
     if (result?.status === "success") {
       setFormData(emptyForm);
       toast.success(result?.message);
