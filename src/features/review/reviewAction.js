@@ -63,12 +63,12 @@ export const updateApproveReviewAction = async (data) => {
     removeSessionStorage("accessJWT");
     await dis(autoLoginUser());
     //result = await insertReviewAPI(data);
-    result = await dis(updateApprovedReviewAPI(data));
+    result = await updateApprovedReviewAPI(data);
   }
   // toast.promise(pending, { pending: "Please wait..." });
   //const result = await pending;
-  //if (result?.status === "success") {
-  // await dis(dis(getAllBorrowsAction(role)));
-  //}
+  if (result?.status === "success") {
+    await dis(getAllReviewAction(role));
+  }
   return result;
 };
