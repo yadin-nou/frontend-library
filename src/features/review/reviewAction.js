@@ -8,6 +8,7 @@ import {
 } from "./reviewAPI";
 import { setAllReview } from "./reviewSlice";
 import { autoLoginUser } from "../user/userAction";
+import { useDispatch } from "react-redux";
 
 export const insertReviewAction = (data, role) => async (dis) => {
   //console.log(data, "action");
@@ -59,6 +60,7 @@ export const deleteReviewAction = async (data) => {
 
 export const updateApproveReviewAction = async (data) => {
   let result = await updateApprovedReviewAPI(data);
+  const dis = useDispatch();
   if (result?.status === "error" && result.message?.includes("jwt expired")) {
     removeSessionStorage("accessJWT");
     await dis(autoLoginUser());
@@ -68,7 +70,7 @@ export const updateApproveReviewAction = async (data) => {
   // toast.promise(pending, { pending: "Please wait..." });
   //const result = await pending;
   if (result?.status === "success") {
-    await dis(getAllReviewAction(role));
+    await getAllReviewAction(role);
   }
   return result;
 };
