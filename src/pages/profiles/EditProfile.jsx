@@ -55,22 +55,23 @@ const EditProfile = ({ show, handleClose }) => {
 
   const handleOnSubmit = async (e) => {
     e.preventDefault();
-    //clear when passwor match
-    const pendingResp = dispatch(updateUserAction(formData));
-    toast.promise(pendingResp, { pending: "Please wait..." });
     setSpinner(true);
-    const result = await pendingResp;
-    console.log(result, " Result");
-    if (result?.status === "success") {
-      setFormData(emptyForm);
-      toast.success(result?.message);
+    try {
+      const pendingResp = dispatch(updateUserAction(formData));
+      toast.promise(pendingResp, { pending: "Please wait..." });
+      const result = await pendingResp;
+
+      if (result?.status === "success") {
+        toast.success(result.message);
+        handleClose();
+      } else {
+        toast.error(
+          result?.message || "Could not confirm the update. Please refresh.",
+        );
+      }
+    } finally {
+      dispatch(getUserAction()); // always sync with the database
       setSpinner(false);
-      //  setPwdErrors([]);
-      dispatch(getUserAction());
-      handleClose();
-    } else {
-      toast.error("Invalid update user!");
-      dispatch(getUserAction());
     }
 
     // if (result?.status === "error") {
