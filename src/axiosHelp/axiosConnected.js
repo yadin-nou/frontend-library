@@ -18,6 +18,7 @@ const processAPI = async ({ method, url, data, headers, params }) => {
     // }
 
     if (!response.data || typeof response.data !== "object") {
+      console.log("UNEXPECTED:", method, url, response.status, response.data);
       return {
         status: "error",
         message: "Unexpected response from server. Please refresh.",
