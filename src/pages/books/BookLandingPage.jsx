@@ -24,6 +24,7 @@ import { renderStars } from "../../utils/starRating";
 import { getAllBooksAction } from "../../features/book/bookAction";
 import { useDispatch, useSelector } from "react-redux";
 import { setCart } from "../../features/cart/cartSlice";
+import BookCarousel from "./BookCarousel";
 
 const BookLandingPage = () => {
   const { id } = useParams();
@@ -88,6 +89,7 @@ const BookLandingPage = () => {
     genre,
     imgURL,
     isbn,
+    imageList,
     expectAvailabilityDate,
   } = bookDetail;
 
@@ -134,7 +136,7 @@ const BookLandingPage = () => {
           </Col>
           <Col xs={12} md={10} xl={8}>
             <Card className="d-flex flex-column flex-lg-row h-auto">
-              <Card.Img
+              {/* <Card.Img
                 src={imgPath + "/images/" + imgURL.split("/")[2]}
                 style={{
                   width: "auto",
@@ -142,6 +144,15 @@ const BookLandingPage = () => {
                   objectFit: "contain",
                   flexShrink: 0,
                 }}
+              /> */}
+              <BookCarousel
+                style={{
+                  width: "auto",
+                  height: "100%",
+                  objectFit: "contain",
+                  flexShrink: 0,
+                }}
+                imageList={imageList}
               />
               <Card.Body className="d-flex align-items-left flex-column">
                 <Card.Text>{availability}</Card.Text>

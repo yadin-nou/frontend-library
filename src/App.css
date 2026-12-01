@@ -260,6 +260,14 @@ button {
   width: 100%;
   object-fit: cover;
 }
+.book_carousel {
+  height: 100% !important;
+}
+.book_carousel img {
+  height: 65vh !important;
+  min-width: 20vw !important;
+  object-fit: cover !important;
+}
 .hover-text:hover {
   color: blue !important; /* uses Bootstrap's theme color */
 }
