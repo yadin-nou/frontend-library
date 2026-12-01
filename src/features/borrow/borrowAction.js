@@ -7,7 +7,7 @@ export const getAllBorrowsAction = (role) => async (dis) => {
   toast.promise(pending, { pending: "Please wait..." });
   let result = await pending;
   if (result?.status === "error" && result.message?.includes("jwt expired")) {
-    toast[result?.status](result?.message);
+    // toast[result?.status](result?.message);
     removeSessionStorage("accessJWT");
     await dis(autoLoginUser());
     result = await getAllBorrowsApi(role);
@@ -16,7 +16,7 @@ export const getAllBorrowsAction = (role) => async (dis) => {
     role === "admin"
       ? await dis(setAllBorrow(result.payload))
       : await dis(setMyBorrow(result.payload));
-    toast[result?.status](result?.message);
+    //toast[result?.status](result?.message);
   }
 
   return result;
