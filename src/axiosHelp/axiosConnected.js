@@ -3,19 +3,19 @@ import axios from "axios";
 const processAPI = async ({ method, url, data, headers, params }) => {
   try {
     const response = await axios({ method, url, data, params, headers });
-    const defaultMessages = {
-      post: "Created successfully",
-      put: "Updated successfully",
-      patch: "Updated successfully",
-      delete: "Deleted successfully",
-    };
-    // 204 = success with no body
-    if (response.status === 204) {
-      return {
-        status: "success",
-        message: defaultMessages[method?.toLowerCase()] || "Done successfully",
-      };
-    }
+    // const defaultMessages = {
+    //   post: "Created successfully",
+    //   put: "Updated successfully",
+    //   patch: "Updated successfully",
+    //   delete: "Deleted successfully",
+    // };
+    // // 204 = success with no body
+    // if (response.status === 204) {
+    //   return {
+    //     status: "success",
+    //     message: defaultMessages[method?.toLowerCase()] || "Done successfully",
+    //   };
+    // }
 
     if (!response.data || typeof response.data !== "object") {
       //  console.log("UNEXPECTED:", method, url, response.status, response.data);
