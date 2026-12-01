@@ -66,6 +66,7 @@ const Reviewspage = () => {
       }
     } catch (error) {
       console.error("Approval error:", error);
+      await dispatch(getAllReviewAction(isAdmin));
       toast.error("Something went wrong!");
     }
   };
