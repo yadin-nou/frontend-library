@@ -23,6 +23,9 @@ const SignInPage = () => {
   const { formData, setFormData, handleOnChange } = useFormHook({});
   const { user } = useSelector((state) => state.userInfo);
   const { spinner, setSpinner } = useSpinner(false);
+  //The spinner: btnSpinner syntax means "take the spinner property and call it btnSpinner here."
+  // it is not effect to original spinner and setSpinner
+  const { spinner: btnSpiner, setSpinner: setBtnSpinner } = useSpinner(false);
   const navi = useNavigate();
   const location = useLocation();
   const dispatch = useDispatch();
@@ -45,7 +48,7 @@ const SignInPage = () => {
 
   const handleOnSubmit = async (e) => {
     e.preventDefault();
-    //setSpinner(true);
+    setBtnSpinner(true);
     const { email, password } = formData;
     if (email && password) {
       const pendingResp = loginUserAPI({ email, password });
@@ -55,7 +58,7 @@ const SignInPage = () => {
       if (result?.status === "success") {
         toast.success("Login successfully");
         // console.log(result.payload.refreshJWT);
-        // setSpinner(false);
+        setBtnSpinner(false);
         setLocalStorage(result.payload.refreshJWT);
         setSessionStorage(result.payload.accessJWT);
         await dispatch(getUserAction());
@@ -64,10 +67,12 @@ const SignInPage = () => {
       }
       if (result?.status === "error") {
         toast.error(result.message);
+        setBtnSpinner(false);
         return;
       }
     } else {
       alert("Please file both forms!");
+      setBtnSpinner(false);
     }
   };
   const from = location.state?.from || "/user";
@@ -111,9 +116,15 @@ const SignInPage = () => {
                 />
               ))}
               <div className="d-grid">
-                <Button type="submit" variant="success">
-                  Login
-                </Button>
+                {!btnSpiner ? (
+                  <Button type="submit" variant="success">
+                    Login
+                  </Button>
+                ) : (
+                  <div className="d-flex justify-content-center align-items-center">
+                    <Spinner animation="border" variant="success" />
+                  </div>
+                )}
               </div>
             </Form>
             <p className="pt-1">
