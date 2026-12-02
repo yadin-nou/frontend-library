@@ -1,20 +1,40 @@
-import React from "react";
 import useSpinner from "../../hooks/useSpinner";
 import { useState } from "react";
 import { Alert, Spinner } from "react-bootstrap";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { activateUserAPI } from "../../service/authAPI";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
+// const VerifyUser = () => {
+//   //const { spinner, setSpinner } = useSpinner(true);
+//   const [isPending, setPending] = useState(true);
+//   const [searchParams] = useSearchParams();
+//   const sessionId = searchParams.get("sessionId");
+//   const [response, setResponse] = useState({});
+//   const t = searchParams.get("t");
+
+//   useEffect(() => {
+//     const activateUser = async () => {
+//       const result = await activateUserAPI({ sessionId, t });
+//       setTimeout(() => {
+//         setResponse(result);
+//         setPending(false);
+//       }, 3000);
+//     };
+//     activateUser();
+//   }, [sessionId, t]);
 const VerifyUser = () => {
-  //const { spinner, setSpinner } = useSpinner(true);
   const [isPending, setPending] = useState(true);
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("sessionId");
-  const [response, setResponse] = useState({});
   const t = searchParams.get("t");
+  const [response, setResponse] = useState({});
+  const calledRef = useRef(false);
 
   useEffect(() => {
+    if (calledRef.current) return; // skip the 2nd run (StrictMode or re-render)
+    calledRef.current = true;
+
     const activateUser = async () => {
       const result = await activateUserAPI({ sessionId, t });
       setTimeout(() => {
@@ -24,6 +44,7 @@ const VerifyUser = () => {
     };
     activateUser();
   }, [sessionId, t]);
+
   return (
     <>
       <div className="m-auto d-flex justify-content-center">
